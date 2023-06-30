@@ -115,6 +115,7 @@ typedef struct moto_product {
 static moto_product products_list[] = {
 	{"genevn",      "NA",  NV_EPA},
 	{"genevn",      "VZW",  NV_IPA},
+	{"avatrn",      "all",  NV_EPA},
 	{"mona",      "all",  NV_EPA},
 	{"monai",      "all",  NV_EPA},
 	{"portov",    "all",  NV_IPA},
