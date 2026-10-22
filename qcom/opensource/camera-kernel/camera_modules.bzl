@@ -3,6 +3,50 @@ load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
 load("//vendor/motorola/kernel:target_variants.bzl", "get_all_la_variants")
 load(":project_defconfig.bzl", "get_project_defconfig")
 
+# ccflags of the Motorola product configs (config/<product>.mk), selected by
+# --//vendor/motorola/kernel:mmi_product. Debug-only flags of userdebug builds are left out.
+_MOTO_DEFINES = [
+    "CONFIG_CAM_SENSOR_PROBE_DEBUG=1",
+    "CONFIG_MOT_SENSOR_PRE_POWERUP=1",
+]
+
+_MOTO_OIS_DEFINES = [
+    "CONFIG_MOT_OIS_EARLY_UPGRADE_FW=1",
+    "CONFIG_MOT_OIS_AFTER_SALES_SERVICE=1",
+]
+
+_LAMY_DEFINES = [
+    "CONFIG_CAM_SENSOR_PROBE_DEBUG=1",
+]
+
+_MONA_DEFINES = _MOTO_DEFINES + [
+    "CONFIG_CAM_SENSOR_POWER_RETRY=1",
+    "CONFIG_MOT_CUSTOM_CTLE_PARAM=1",
+    "CONFIG_MOT_SM6475_MONA=1",
+]
+
+_MUMBA_DEFINES = [
+    "CONFIG_CAM_OTP_TIMEDELAY_SOUTION=1",
+]
+
+_PRODUCT_DEFINES = {
+    "parrot": {
+        "lamy": _LAMY_DEFINES,
+        "mona": _MONA_DEFINES,
+        "monai": _MONA_DEFINES,
+        "mumba": _MUMBA_DEFINES,
+        "paro": _MOTO_OIS_DEFINES + _LAMY_DEFINES,
+        "paros": _MOTO_OIS_DEFINES + _LAMY_DEFINES,
+        "portov": _MOTO_DEFINES + _MUMBA_DEFINES,
+    },
+}
+
+def _product_defines(target):
+    defines = {"//conditions:default": []}
+    for product, product_defines in _PRODUCT_DEFINES.get(target, {}).items():
+        defines["//vendor/motorola/kernel:mmi_product_{}".format(product)] = product_defines
+    return select(defines)
+
 def _define_module(target, variant):
     tv = "{}_{}".format(target, variant)
     deps = [
@@ -274,6 +318,7 @@ def _define_module(target, variant):
             },
         },
         deps = deps,
+        local_defines = _product_defines(target),
         kconfig = "Kconfig",
         defconfig = "{}_defconfig_generated".format(tv),
         kernel_build = "//vendor/motorola/kernel:{}".format(tv),
