@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-2.0
+# Kleaf DDK translation of Kbuild, see motorola/moto_modules.bzl
+load("//vendor/motorola/sm6475-modules/motorola:moto_modules.bzl", "moto_module")
+
+moto_module(
+    name = "stk501xx_sar",
+    srcs = [
+        "stk501xx.c",
+        "stk501xx_qualcomm.c",
+        "stk_common.c",
+    ] + glob(["**/*.h"]),
+    conditional_defines = {
+        "CONFIG_STK501xx_USB_CAL": [
+            "CONFIG_CAPSENSE_USB_CAL",
+        ],
+        "CONFIG_STK501xx_POWER_SUPPLY_ONLINE": [
+            "CONFIG_USE_POWER_SUPPLY_ONLINE",
+        ],
+        "CONFIG_STK501xx_FLIP_CAL": [
+            "CONFIG_CAPSENSE_FLIP_CAL",
+        ],
+    },
+    deps = [
+        "//vendor/motorola/sm6475-modules/motorola/drivers/sensors:%b_sensors_class",
+    ],
+    kernel_internal_headers = True,
+)
