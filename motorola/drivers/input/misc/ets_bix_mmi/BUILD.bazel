@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0
+# Kleaf DDK translation of Kbuild, see motorola/moto_modules.bzl
+load("//vendor/motorola/sm6475-modules/motorola:moto_modules.bzl", "moto_module")
+
+moto_module(
+    name = "ets_bix_mmi",
+    srcs = [
+        "etxxx_fp.c",
+    ] + glob(["**/*.h"]),
+    conditional_defines = {
+        "CONFIG_EGIS_PANEL_NOTIFICATIONS": [
+            "CONFIG_PANEL_NOTIFICATIONS",
+        ],
+        "CONFIG_EGIS_DRM_PANEL_NOTIFICATIONS": [
+            "CONFIG_DRM_PANEL_NOTIFICATIONS",
+        ],
+    },
+)
