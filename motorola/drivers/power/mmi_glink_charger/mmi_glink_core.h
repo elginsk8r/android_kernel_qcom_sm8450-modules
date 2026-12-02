@@ -252,5 +252,6 @@ struct encrypted_data {
 
 struct battery_host *battery_glink_host_init(struct mmi_glink_chip *chip);
 int mmi_vote_charging_disable(const char *voter, bool enable);
+int mmi_get_charging_disable(void);
 int mmi_vote_charger_suspend(const char *voter, bool enable);
 #endif

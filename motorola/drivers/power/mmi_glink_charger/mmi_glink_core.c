@@ -1233,6 +1233,19 @@ int mmi_vote_charging_disable(const char *voter, bool enable)
 }
 EXPORT_SYMBOL(mmi_vote_charging_disable);
 
+int mmi_get_charging_disable(void)
+{
+	struct mmi_glink_chip *chip = this_chip;
+
+	if (!chip) {
+		pr_err("mmi_charger: chip is invalid\n");
+		return -EINVAL;
+	}
+
+	return mmi_get_effective_voter(&chip->disable_charging_vote) >= 0;
+}
+EXPORT_SYMBOL(mmi_get_charging_disable);
+
 int mmi_vote_charger_suspend(const char *voter, bool enable)
 {
 	struct mmi_glink_chip *chip = this_chip;
