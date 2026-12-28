@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+# Kleaf DDK translation of Kbuild, see motorola/moto_modules.bzl
+load("//vendor/motorola/sm6475-modules/motorola:moto_modules.bzl", "moto_module")
+
+moto_module(
+    name = "cw2217b_fg_mmi",
+    srcs = [
+        "cw2217B_fuel_gauge_base.c",
+    ],
+    conditional_defines = {
+        "CONFIG_DYNAMIC_UPDATE_UI_FULL": [
+            "DYNAMIC_UPDATE_UI_FULL",
+        ],
+    },
+)
