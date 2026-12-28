@@ -14,6 +14,7 @@ MOTO_ROOT = "//vendor/motorola/sm6475-modules/motorola"
 MOTO_TARGET_VARIANTS = [
     ("parrot", "consolidate"),
     ("parrot", "perf"),
+    ("waipio", "perf"),
 ]
 
 def _evaluate(conditions, variables):
