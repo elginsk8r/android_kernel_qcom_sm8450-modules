@@ -53,6 +53,7 @@ def moto_module(
         local_defines = [],
         copts = [],
         make_variables = [],
+        target_make_variables = {},
         product_make_variables = {},
         product_deps = {},
         default_product_deps = [],
@@ -73,6 +74,7 @@ def moto_module(
       local_defines: unconditional defines
       copts: unconditional compiler options
       make_variables: make variables set for every product (Makefile KBUILD_OPTIONS)
+      target_make_variables: dict of target -> additional make variables
       product_make_variables: dict of product -> additional make variables
       product_deps: dict of product -> dependencies used instead of
         default_product_deps for that product, %b is replaced as in deps
@@ -93,6 +95,8 @@ def moto_module(
     for target, variant in MOTO_TARGET_VARIANTS:
         tv = "{}_{}".format(target, variant)
 
+        variables = make_variables + target_make_variables.get(target, [])
+
         module_deps = common_deps + [dep.replace("%b", tv) for dep in deps]
         if product_deps:
             branches = {"//conditions:default": [dep.replace("%b", tv) for dep in default_product_deps]}
@@ -108,10 +112,10 @@ def moto_module(
         ddk_module(
             name = "{}_{}".format(tv, name),
             out = out or "{}.ko".format(name),
-            srcs = srcs + _resolve(conditional_srcs, make_variables, product_make_variables),
+            srcs = srcs + _resolve(conditional_srcs, variables, product_make_variables),
             includes = includes,
-            local_defines = local_defines + _resolve(conditional_defines, make_variables, product_make_variables),
-            copts = copts + _resolve(conditional_copts, make_variables, product_make_variables),
+            local_defines = local_defines + _resolve(conditional_defines, variables, product_make_variables),
+            copts = copts + _resolve(conditional_copts, variables, product_make_variables),
             deps = module_deps,
             kernel_build = "//vendor/motorola/kernel:{}".format(tv),
             visibility = ["//visibility:public"],
