@@ -47,6 +47,7 @@ def _resolve(conditions, make_variables, product_make_variables):
 def moto_module(
         name,
         srcs,
+        hdrs = [],
         out = None,
         deps = [],
         includes = [],
@@ -68,6 +69,7 @@ def moto_module(
     Args:
       name: module name
       srcs: sources and private headers that are always built
+      hdrs: included files that are not headers, such as firmware .i files
       out: name of the .ko, defaults to <name>.ko
       deps: dependencies, %b is replaced with <target>_<variant>
       includes: include directories, relative to the package
@@ -113,6 +115,7 @@ def moto_module(
             name = "{}_{}".format(tv, name),
             out = out or "{}.ko".format(name),
             srcs = srcs + _resolve(conditional_srcs, variables, product_make_variables),
+            hdrs = hdrs,
             includes = includes,
             local_defines = local_defines + _resolve(conditional_defines, variables, product_make_variables),
             copts = copts + _resolve(conditional_copts, variables, product_make_variables),

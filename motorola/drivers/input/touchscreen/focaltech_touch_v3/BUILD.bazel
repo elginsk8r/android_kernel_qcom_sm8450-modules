@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-2.0
+# Kleaf DDK translation of Kbuild, see motorola/moto_modules.bzl
+load("//vendor/motorola/sm6475-modules/motorola:moto_modules.bzl", "moto_module")
+
+moto_module(
+    name = "focaltech_v3",
+    srcs = [
+        "focaltech_core.c",
+        "focaltech_ex_fun.c",
+        "focaltech_ex_mode.c",
+        "focaltech_gesture.c",
+        "focaltech_esdcheck.c",
+        "focaltech_point_report_check.c",
+        "focaltech_flash.c",
+        "focaltech_flash/focaltech_upgrade_ft3681.c",
+        "focaltech_spi.c",
+        "focaltech_test/focaltech_test.c",
+        "focaltech_test/focaltech_test_ini.c",
+        "focaltech_test/supported_ic/focaltech_test_ft3681.c",
+        "focaltech_ts_config.c",
+    ] + glob(["**/*.h"]),
+    hdrs = glob(["include/**/*.i"]),
+    includes = [
+        ".",
+        "focaltech_test",
+        "include",
+    ],
+    # KBUILD_OPTIONS of the Makefile
+    make_variables = [
+        "CONFIG_INPUT_TOUCHSCREEN_MMI",
+        "CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS",
+        "CONFIG_FTS_SUPPORT_HIGH_RESOLUTION",
+    ],
+    conditional_defines = {
+        "CONFIG_INPUT_TOUCHSCREEN_MMI": [
+            "CONFIG_INPUT_TOUCHSCREEN_MMI",
+        ],
+        "CONFIG_INPUT_FOCALTECH_V3_MMI_ENABLE_DOUBLE_TAP": [
+            "FOCALTECH_SENSOR_EN",
+        ],
+        "CONFIG_INPUT_FOCALTECH_V3_MMI_ENABLE_PALM": [
+            "FOCALTECH_PALM_SENSOR_EN",
+        ],
+        "CONFIG_DRM_PANEL_NOTIFICATIONS": [
+            "CONFIG_DRM_PANEL_NOTIFICATIONS",
+        ],
+        "CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS": [
+            "CONFIG_DRM_PANEL_EVENT_NOTIFICATIONS",
+        ],
+        "CONFIG_FTS_NOISE_TEST_P2P": [
+            "CONFIG_FTS_NOISE_TEST_P2P",
+        ],
+        "CONFIG_FTS_COMPATIBLE_WITH_GKI": [
+            "CONFIG_FTS_COMPATIBLE_WITH_GKI",
+        ],
+        "CONFIG_FTS_DOUBLE_TAP_CONTROL": [
+            "CONFIG_FTS_DOUBLE_TAP_CONTROL",
+        ],
+        "CONFIG_FTS_SUPPORT_HIGH_RESOLUTION": [
+            "CONFIG_FTS_SUPPORT_HIGH_RESOLUTION",
+        ],
+        "CONFIG_FTS_VDD_GPIO_CONTROL": [
+            "CONFIG_FTS_VDD_GPIO_CONTROL",
+        ],
+        "CONFIG_FTS_LAST_TIME": [
+            "CONFIG_FTS_LAST_TIME",
+        ],
+        "CONFIG_FTS_INPUT_ID": [
+            "CONFIG_FTS_INPUT_ID",
+        ],
+        "CONFIG_ENABLE_FTS_PALM_CANCEL": [
+            "CONFIG_ENABLE_FTS_PALM_CANCEL",
+        ],
+    },
+    conditional_srcs = {
+        "CONFIG_INPUT_TOUCHSCREEN_MMI": [
+            "focaltech_ts_mmi.c",
+        ],
+    },
+    deps = [
+        "//vendor/motorola/sm6475-modules/motorola/drivers/input/touchscreen/touchscreen_mmi:%b_touchscreen_mmi",
+        "//vendor/motorola/sm6475-modules/motorola/drivers/mmi_info:%b_mmi_info",
+    ],
+)
