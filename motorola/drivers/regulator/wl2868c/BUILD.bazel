@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+# Kleaf DDK translation of Kbuild, see motorola/moto_modules.bzl
+load("//vendor/motorola/sm6475-modules/motorola:moto_modules.bzl", "moto_module")
+
+moto_module(
+    name = "wl2868c",
+    srcs = [
+        "wl2868c-regulator.c",
+    ] + glob(["**/*.h"]),
+    conditional_defines = {
+        "WL2868C_ET5904_ORDER_EN": [
+            "WL2868C_THEN_ET5904_ORDER",
+        ],
+    },
+)
