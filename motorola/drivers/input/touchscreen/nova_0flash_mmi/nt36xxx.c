@@ -1418,6 +1418,7 @@ static int nova_check_dt(struct device_node *np)
 static int32_t nvt_parse_dt(struct device *dev)
 {
 	struct device_node *np = dev->of_node;
+	const char *fw_name;
 	int32_t ret = 0;
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
 	struct of_phandle_args gpio_args;
@@ -1540,6 +1541,10 @@ static int32_t nvt_parse_dt(struct device *dev)
 		}
 #endif
 #endif
+		if (!of_property_read_string(np, "novatek,firmware-name", &fw_name)) {
+			snprintf(nvt_boot_firmware_name, NVT_FILE_NAME_LENGTH, "%s", fw_name);
+			snprintf(nvt_mp_firmware_name, NVT_FILE_NAME_LENGTH, "mp-%s", fw_name);
+		}
 	}
 	NVT_LOG("boot firmware %s, mp firmware %s", nvt_boot_firmware_name, nvt_mp_firmware_name);
 
